@@ -541,7 +541,7 @@ const SECTIONS = [
 <p>For a boutique hotel, a clean recognisable logo on a bill matters — it tells the guest the charge is legitimate. Blurry or missing logos lead to chargebacks and disputes.</p>
 <p>Mews recommends a high-resolution PNG with a transparent background. The logo will be scaled automatically but starts from whatever you upload — a low-res upload will look bad at every size.</p>`,
         task: `<p>Go to <em>Settings → Property → scroll to Logo</em>. Download the official A Lota Beds logo using the button below, then upload it to Mews.</p>
-<p style="margin:10px 0;"><a id="logo-dl-btn" download="alotabeds_logo.png" style="display:inline-flex;align-items:center;gap:7px;padding:8px 16px;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.4);border-radius:5px;color:#E4C46A;font-size:13px;font-weight:500;text-decoration:none;">⬇ Download A Lota Beds logo (PNG)</a></p>
+<p style="margin:10px 0;"><a id="logo-dl-btn" href="/logo.png" download="alotabeds_logo.png" style="display:inline-flex;align-items:center;gap:7px;padding:8px 16px;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.4);border-radius:5px;color:#E4C46A;font-size:13px;font-weight:500;text-decoration:none;">⬇ Download A Lota Beds logo (PNG)</a></p>
 <p>After downloading, go to <em>Settings → Property → scroll to Logo</em>. Click Upload and select the file. Requirements:</p>
 <ul>
   <li>PNG with transparent background — this file is ready to go</li>
@@ -1481,20 +1481,7 @@ renderRooms();
 render();
 </script>
 
-<script>
-// Set logo download href after DOM renders
-(function() {
-  function trySet() {
-    var btn = document.getElementById("logo-dl-btn");
-    if (btn) { btn.href = "/logo.png"; return true; }
-    return false;
-  }
-  if (!trySet()) {
-    var obs = new MutationObserver(function() { if (trySet()) obs.disconnect(); });
-    obs.observe(document.body, {childList: true, subtree: true});
-  }
-})();
-</script>
+
 
 </body>
 </html>
