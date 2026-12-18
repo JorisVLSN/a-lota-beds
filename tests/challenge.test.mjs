@@ -10,3 +10,10 @@ test('hashes invitation secrets',()=>{assert.equal(sha('abc'),'ba7816bf8f01cfea4
 async function request(req){let r={headers:{},statusCode:null,data:null,setHeader(k,v){this.headers[k]=v},status(v){this.statusCode=v;return this;},json(v){this.data=v;return this;}};await handle(req,r);return r;}
 test('anonymous users cannot read shared standings or write tasks',async()=>{for(let action of ['board','setTask','adminList','create']){let r=await request({method:'POST',headers:{'content-type':'application/json'},body:{action}});assert.equal(r.statusCode,401);assert.equal(r.headers['Cache-Control'],'private, no-store, max-age=0');}});
 test('cross-site mutations and non-JSON mutations are rejected',async()=>{const r=await request({method:'POST',headers:{'content-type':'application/json','sec-fetch-site':'cross-site'},body:{action:'logout'}});assert.equal(r.statusCode,403);const r2=await request({method:'POST',headers:{'content-type':'text/plain'},body:{action:'logout'}});assert.equal(r2.statusCode,415);});
+
+test('logo download routes are private and same-site',async()=>{
+ const download=await request({method:'GET',url:'/api/challenge?download=logo',headers:{}});
+ assert.equal(download.statusCode,401);assert.equal(download.headers['Cache-Control'],'private, no-store, max-age=0');
+ const cross=await request({method:'GET',url:'/api/challenge?download=logo',headers:{'sec-fetch-site':'cross-site'}});assert.equal(cross.statusCode,403);
+ const other=await request({method:'GET',url:'/api/challenge',headers:{}});assert.equal(other.statusCode,405);
+});
