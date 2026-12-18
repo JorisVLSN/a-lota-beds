@@ -1,9 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {normalizeProfile,sha,taskIds,handle} from '../lib/challenge.mjs';
-const valid={hotel:'Hotel Test',participant:'Test Participant',city:'Prague',country:'Czechia',currency:'czk',multiplier:25,logo:'',legacy:false};
+const valid={hotel:'Hotel Test',participant:'Test Participant',slogan:'A memorable stay.',city:'Prague',country:'Czechia',currency:'czk',multiplier:25,logo:'',legacy:false};
 test('all 38 task IDs are stable',()=>assert.deepEqual(taskIds,Array.from({length:38},(_,k)=>k+1)));
-test('validates and normalizes hotel metadata',()=>{let p=normalizeProfile(valid);assert.equal(p.currency,'CZK');assert.equal(p.multiplier,25);assert.equal(p.hotel,'Hotel Test');});
+test('validates and normalizes hotel metadata',()=>{let p=normalizeProfile(valid);assert.equal(p.currency,'CZK');assert.equal(p.multiplier,25);assert.equal(p.hotel,'Hotel Test');assert.equal(p.slogan,'A memorable stay.');assert.equal(normalizeProfile({...valid,slogan:undefined}).slogan,'');assert.throws(()=>normalizeProfile({...valid,slogan:'x'.repeat(161)}));});
 test('rejects invalid hotel metadata and unsafe logos',()=>{for(const changed of [{hotel:' '},{currency:'EUXX'},{multiplier:0},{logo:'https://remote.example/logo.png'},{logo:'data:image/svg+xml;base64,abc'},{logo:'/logo.png'},{logo:'data:image/png;base64,abc'}])assert.throws(()=>normalizeProfile({...valid,...changed}));});
 test('allows original logo only for legacy transfer',()=>assert.equal(normalizeProfile({...valid,legacy:true,logo:'/logo.png'}).logo,'/logo.png'));
 test('hashes invitation secrets',()=>{assert.equal(sha('abc'),'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');});
